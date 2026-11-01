@@ -12,9 +12,11 @@ import { createUnsecuredInformation, generateToken } from "./validations"; // En
 const app = express();
 app.use(express.json());
 app.use(helmet({
-  crossOriginResourcePolicy: { policy: "same-site" }
+  crossOriginResourcePolicy: { policy: "same-site" },
+  contentSecurityPolicy: {
+    directives: { "img-src": ["'self'", "data:", "https:"] },
+  },
 }));
-const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 
