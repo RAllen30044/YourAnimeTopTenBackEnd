@@ -4,13 +4,16 @@ import cors from "cors";
 import { Router } from "express";
 import { client } from "./PrismaClient"; // Ensure this is correctly configured
 import z from "zod";
+import helmet from 'helmet'
 import bcrypt from "bcrypt";
 import { validateRequest } from "zod-express-middleware";
 import { createUnsecuredInformation, generateToken } from "./validations"; // Ensure these functions are correctly defined
 
 const app = express();
 app.use(express.json());
-
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: "same-site" }
+}));
 const PORT = process.env.PORT || 3000;
 
 app.use(cors());
@@ -19,6 +22,8 @@ const animeController = Router();
 const authController = Router();
 app.use("/anime", animeController);
 app.use("/auth", authController);
+
+
 
 app.get("/", (_req, res) => {
   res.send("<h1>Anime Top Ten</h1>");
