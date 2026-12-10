@@ -1,14 +1,13 @@
 // // This is your Prisma schema file,
 // // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
-// generator client {
-//   provider = "prisma-client-js"
-// }
+generator client {
+  provider = "prisma-client-js"
+}
 
-// datasource db {
-//   provider = "sqlite"
-//   url      = env("DATABASE_URL")
-// }
+datasource db {
+  provider = "sqlite"
+}
 
 // // model Anime {
 // //   id         Int     @id @unique @default(autoincrement())
@@ -46,13 +45,14 @@ model MediaType {
 // One row per anime title
 model Anime {
   id          Int       @id @default(autoincrement())
-  annId       Int       @unique          // Anime News Network ID (permanent link)
-  title       String                     // full title, exactly as ANN has it
+  annId       Int       @unique // Anime News Network ID (permanent link)
+  title       String // full title, exactly as ANN has it
   mediaTypeId Int
   mediaType   MediaType @relation(fields: [mediaTypeId], references: [id])
-  picture     Picture?                   // this title's picture
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+  picture     Picture? // this title's picture
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
   // ...keep any existing relation fields here (e.g. users' top-ten lists)
 
   @@index([title])
@@ -62,8 +62,9 @@ model Anime {
 // One row per picture, linked to exactly one anime
 model Picture {
   id        Int     @id @default(autoincrement())
-  imageKey  String  @unique                // S3 key, e.g. ann/TV/13-cowboy-bebop.jpg
-  sourceUrl String?                        // original ANN image URL
-  animeId   Int     @unique                // @unique = one picture per anime
+  imageKey  String?  @unique // S3 key, e.g. ann/TV/13-cowboy-bebop.jpg
+  sourceUrl String? // original ANN image URL
+  url       String? 
+  animeId   Int     @unique // @unique = one picture per anime
   anime     Anime   @relation(fields: [animeId], references: [id], onDelete: Cascade)
 }

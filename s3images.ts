@@ -6,7 +6,7 @@ import { GetObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 const BUCKET = "animepicturestorage";
-const REGION = process.env.AWS_REGION ?? "us-east-1";
+const REGION = process.env.AWS_REGION ?? "us-east-2";
 const EXPIRES_IN = 60 * 60; // 1 hour
 
 const s3 = new S3Client({ region: REGION });
