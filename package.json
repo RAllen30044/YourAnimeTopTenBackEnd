@@ -10,6 +10,9 @@
     "build": "tsc",
     "start": "node app.js"
   },
+  "engines": {
+    "node": ">=24"
+  },
   "author": "Robert Allen",
   "license": "ISC",
   "devDependencies": {
