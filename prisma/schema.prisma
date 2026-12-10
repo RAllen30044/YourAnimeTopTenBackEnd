@@ -1,24 +1,69 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
+// // This is your Prisma schema file,
+// // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
-generator client {
-  provider = "prisma-client-js"
+// generator client {
+//   provider = "prisma-client-js"
+// }
+
+// datasource db {
+//   provider = "sqlite"
+//   url      = env("DATABASE_URL")
+// }
+
+// // model Anime {
+// //   id         Int     @id @unique @default(autoincrement())
+// //   mediaType  String?
+// //   title      String?
+// //   pictureUrl String?
+// // }
+
+// model Anime {
+//   id         Int     @id @default(autoincrement())
+//   annId      Int?    @unique   // NEW: ANN ID, the permanent link to the image
+//   title      String
+//   mediaType  String
+//   pictureUrl String
+//   imageKey   String? @unique   // NEW: S3 key of this title's picture
+//   // ...your existing fields and relations stay here
+// }
+// model User {
+//   id       String @id @unique @default("admin")
+//   userName String
+//   password String
+// }
+// Replace your current `model Anime` in prisma/schema.prisma with these three
+// models. Keep your generator/datasource blocks and your User model.
+// If User (or a top-ten list model) has a relation to Anime, keep that
+// relation field inside Anime where marked below.
+
+// One row per type: "TV", "movie", "OAV"
+model MediaType {
+  id    Int     @id @default(autoincrement())
+  name  String  @unique
+  anime Anime[]
 }
 
-datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
-}
-
+// One row per anime title
 model Anime {
-  id         Int     @id @unique @default(autoincrement())
-  mediaType  String?
-  title      String?
-  pictureUrl String?
+  id          Int       @id @default(autoincrement())
+  annId       Int       @unique          // Anime News Network ID (permanent link)
+  title       String                     // full title, exactly as ANN has it
+  mediaTypeId Int
+  mediaType   MediaType @relation(fields: [mediaTypeId], references: [id])
+  picture     Picture?                   // this title's picture
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  // ...keep any existing relation fields here (e.g. users' top-ten lists)
+
+  @@index([title])
+  @@index([mediaTypeId])
 }
 
-model User {
-  id       String @id @unique @default("admin")
-  userName String
-  password String
+// One row per picture, linked to exactly one anime
+model Picture {
+  id        Int     @id @default(autoincrement())
+  imageKey  String  @unique                // S3 key, e.g. ann/TV/13-cowboy-bebop.jpg
+  sourceUrl String?                        // original ANN image URL
+  animeId   Int     @unique                // @unique = one picture per anime
+  anime     Anime   @relation(fields: [animeId], references: [id], onDelete: Cascade)
 }

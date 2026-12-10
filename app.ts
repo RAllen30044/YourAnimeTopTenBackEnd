@@ -234,8 +234,8 @@ app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
   res.status(500).send("Something broke!");
 });
 
-app.listen(PORT, () => {
-  console.log(`
-  🚀 Server ready at: http://localhost:${PORT}
-  `);
-});
+// app.listen(PORT, () => {
+//   console.log(`
+//   🚀 Server ready at: http://localhost:${PORT}
+//   `);
+// });
