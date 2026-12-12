@@ -33,7 +33,7 @@ COPY --link . .
 
 # Build application
 RUN npm run build
-
+RUN rm -f prisma.config.js
 # Remove development dependencies
 RUN npm prune --omit=dev
 

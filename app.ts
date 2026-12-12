@@ -452,7 +452,7 @@ animeController.post(
       annId: z.number().int(),
       title: z.string().min(1),
       mediaType: z.enum(["TV", "movie", "OAV"]),
-      pictureUrl: z.string().url(),
+      pictureUrl: z.url()
     }),
   }),
   async (req: Request, res: Response) => {
